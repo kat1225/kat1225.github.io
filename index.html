@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="个人项目档案 — 把做过的每一个项目，认真地记下来。">
+  <meta name="theme-color" content="#f7f5f0">
+  <title>项目档案 · Project Archive</title>
+  <link rel="stylesheet" href="styles.css">
+  <script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="返回顶部">
+        <span class="brand-mark" aria-hidden="true">▤</span>
+        <span class="brand-text">项目档案<span class="brand-sub">/ Archive</span></span>
+      </a>
+      <nav class="header-nav" aria-label="主导航">
+        <a href="#projects">项目</a>
+        <a href="#skills">技能</a>
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="切换深浅色" title="切换深浅色">◐</button>
+        <button id="editToggle" class="edit-entry" type="button">编辑内容</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap" aria-labelledby="heroName">
+      <p class="eyebrow" id="heroEyebrow"></p>
+      <h1 id="heroName"></h1>
+      <p class="tagline" id="heroTagline"></p>
+      <p class="intro" id="heroIntro"></p>
+      <div class="contacts" id="contacts"></div>
+      <div class="stats" id="stats"></div>
+    </section>
+
+    <section class="wrap section" id="projects" aria-labelledby="projectsTitle">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">SELECTED WORK</p>
+          <h2 id="projectsTitle">项目记录 <span class="count" id="projectCount"></span></h2>
+        </div>
+        <div class="view-switch" role="group" aria-label="展示方式">
+          <button type="button" data-action="view" data-value="grid" class="active" aria-pressed="true">卡片</button>
+          <button type="button" data-action="view" data-value="timeline" aria-pressed="false">时间线</button>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <label class="search-box">
+          <span aria-hidden="true">⌕</span>
+          <input id="search" type="search" placeholder="搜索项目、技术、关键词…" autocomplete="off" aria-label="搜索项目">
+        </label>
+        <div class="filters" id="filters" role="group" aria-label="按标签筛选"></div>
+      </div>
+
+      <div id="projectList" class="project-list grid"></div>
+      <p id="emptyState" class="empty-state" hidden>没有匹配的项目，换个关键词试试。</p>
+    </section>
+
+    <section class="wrap section" id="skills" aria-labelledby="skillsTitle">
+      <p class="section-kicker">TOOLBOX</p>
+      <h2 id="skillsTitle">技术与工具</h2>
+      <p class="section-note">从项目里自动汇总，出现次数越多，字号越大。</p>
+      <div id="skillCloud" class="skill-cloud"></div>
+    </section>
+
+    <section class="wrap closing">
+      <p class="closing-text">「做过的每一件事，都值得被好好记下来。」</p>
+      <p class="footnote" id="footnote"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span id="footerName"></span>
+      <span class="footer-dot">·</span>
+      <span>Project Archive</span>
+      <span class="footer-spacer"></span>
+      <span id="footerYear"></span>
+    </div>
+  </footer>
+
+  <div id="editBar" class="edit-bar" hidden>
+    <div class="edit-bar-inner wrap">
+      <span class="edit-badge">编辑模式</span>
+      <span class="edit-hint">修改仅保存在本机，点「生成分享链接」即可让别人看到你的内容</span>
+      <div class="edit-actions">
+        <button type="button" class="btn" data-action="add-project">+ 新增项目</button>
+        <button type="button" class="btn" data-action="edit-profile">编辑个人信息</button>
+        <button type="button" class="btn" data-action="import-json">导入 JSON</button>
+        <button type="button" class="btn" data-action="export-json">导出 JSON</button>
+        <button type="button" class="btn btn-primary" data-action="share-link">生成分享链接</button>
+        <button type="button" class="btn btn-quiet" data-action="exit-edit">退出编辑</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal" class="modal" hidden>
+    <div class="modal-backdrop" data-action="close-modal"></div>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <h3 id="modalTitle"></h3>
+        <button type="button" class="icon-btn" data-action="close-modal" aria-label="关闭">✕</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+      <div id="modalFoot" class="modal-foot"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
